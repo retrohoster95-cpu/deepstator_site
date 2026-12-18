@@ -8,16 +8,6 @@ import { articleHref, AuthorChip, Cover } from '../components/ui';
 type Cat = { name: string; slug: string; count: number };
 
 export function Archive({ articles, categories, allAuthors }: { articles: Article[]; categories: Cat[]; allAuthors: Author[] }) {
-  // Part II has no source date. Keep the series in reverse reading order
-  // in the archive without changing publication dates or issue numbers.
-  const archiveRows = articles.slice();
-  const first = articles.findIndex((a) => a.slug === 'vremya-velikih-voyn');
-  const second = articles.findIndex((a) => a.slug === 'vremya-velikih-voyn-ii-chast (1)');
-  if (first >= 0 && second > first) {
-    archiveRows[first] = { ...articles[second], sortKey: articles[first].sortKey };
-    archiveRows[second] = { ...articles[first], sortKey: articles[second].sortKey };
-  }
-
   const n = articles.length;
   const tags = Array.from(new Set(articles.flatMap((a) => a.tags)));
   const authors = allAuthors
@@ -118,7 +108,7 @@ export function Archive({ articles, categories, allAuthors }: { articles: Articl
       </p>
 
       <ol className="archive__list" data-list>
-        {archiveRows.map((a) => (
+        {articles.map((a) => (
           <li
             key={a.slug}
             className="row"

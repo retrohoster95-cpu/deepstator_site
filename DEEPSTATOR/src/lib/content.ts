@@ -247,7 +247,15 @@ export function loadArticles(): Article[] {
   }
   // chronological numbering (oldest = 01), then newest first
   list.sort((a, b) => a.sortKey.localeCompare(b.sortKey) || a.title.localeCompare(b.title, 'ru'));
-  list.forEach((a, i) => (a.number = i + 1));
+  // Part II has no file date. Number the series in reading order without
+  // changing the date sort used by the archive and other article lists.
+  const issues = list.slice();
+  const first = issues.findIndex((a) => a.slug === 'vremya-velikih-voyn');
+  const second = issues.findIndex((a) => a.slug === 'vremya-velikih-voyn-ii-chast (1)');
+  if (second >= 0 && first > second) {
+    [issues[first], issues[second]] = [issues[second], issues[first]];
+  }
+  issues.forEach((a, i) => (a.number = i + 1));
   return list.reverse();
 }
 

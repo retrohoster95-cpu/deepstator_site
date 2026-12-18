@@ -1,6 +1,6 @@
 ---
 slug: vremya-velikih-voyn
-title: Время Великих войн
+title: Время Великих войн. I часть
 category: Геополитика
 tags:
 - мировой порядок
